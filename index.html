@@ -152,6 +152,9 @@ details summary::-webkit-details-marker { display:none; }
 .loja .anota { font-size:2rem; margin:0 0 .3rem; }
 .loja-txt { max-width:34ch; margin:0; color:var(--nevoa); font-size:1.05rem; }
 .vitrine { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-top:1.5px solid var(--linha); border-left:1.5px solid var(--linha); }
+.vitrine .peca { display:flex; color:inherit; text-decoration:none; }
+.vitrine .peca figure { display:flex; flex-direction:column; width:100%; }
+.vitrine .peca figcaption { flex:1; }
 .vitrine figure { margin:0; border-right:1.5px solid var(--linha); border-bottom:1.5px solid var(--linha); }
 .vitrine img { width:100%; aspect-ratio:3/4; object-fit:cover; }
 .vitrine figure:hover img { filter:none; }
@@ -159,7 +162,7 @@ details summary::-webkit-details-marker { display:none; }
 
 /* sobre */
 .sobre-grade { display:grid; grid-template-columns:1fr 1.2fr; gap:clamp(1.5rem,5vw,4rem); align-items:end; }
-.sobre-grade h2 { font-size:clamp(3rem,9vw,7.5rem); }
+.sobre-grade h2 { font-size:clamp(3rem,9vw,7.5rem); line-height:1.02; }
 .sobre-grade p.serifa { font-family:var(--serifa); font-style:italic; font-weight:600; font-size:clamp(1.35rem,2.4vw,2rem); line-height:1.3; margin:0 0 1rem; color:var(--papel); }
 .sobre-grade .mao { font-size:1.7rem; margin:0; }
 .sobre-grade .rede { display:flex; flex-wrap:wrap; gap:1.2rem; margin-top:1.4rem; }
@@ -193,8 +196,16 @@ footer { padding:2.5rem 0 2rem; }
   .plataformas a:nth-child(3) { border-right:1.5px solid var(--linha); }
   .plataformas a:nth-child(even) { border-right:0; }
   .capa-grande { box-shadow:6px 6px 0 var(--laranja); }
+  .album img, .vitrine img { filter:none; } /* celular não tem hover: capas e estampas já coloridas */
+  .hero .acoes, .hero-acoes { flex-wrap:wrap; }
 }
-@media (max-width:520px) { .discos { grid-template-columns:1fr; } }
+@media (max-width:520px) {
+  .discos { grid-template-columns:1fr; }
+  .album { display:grid; grid-template-columns:118px 1fr; align-items:start; }
+  .album img { border-bottom:0; border-right:1.5px solid var(--linha); }
+  .album .corpo { padding:.9rem 1rem 1.1rem; }
+  .album h3 { font-size:1.7rem; }
+}
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
 </style>
 </head>
@@ -298,11 +309,11 @@ footer { padding:2.5rem 0 2rem; }
   <section class="bloco loja" id="loja" aria-labelledby="t-loja">
     <div class="wrap">
       <div class="cabeca">
-        <div><p class="mao anota">camisetas da faladixx</p><h2 id="t-loja" class="muro">FLD · em breve</h2></div>
+        <div><p class="mao anota">camisetas da faladixx</p><h2 id="t-loja" class="muro">FLD · Drop 01</h2></div>
         <p class="loja-txt">A primeira coleção, CLASSICS, nasce dos álbuns Classics: corinho, caravana e pão depois do culto, desenhados com cara de agora.</p>
       </div>
-      <div class="vitrine"><figure><img src="img/fld-clama-a-mim.jpg" alt="Estampa Clama a Mim da FLD" width="600" height="800" loading="lazy"><figcaption>Clama a Mim</figcaption></figure><figure><img src="img/fld-pesque-e-nao-pague.jpg" alt="Estampa Pesque e Não Pague da FLD" width="600" height="800" loading="lazy"><figcaption>Pesque e Não Pague</figcaption></figure><figure><img src="img/fld-clube-de-corrida.jpg" alt="Estampa Clube de Corrida da FLD" width="600" height="800" loading="lazy"><figcaption>Clube de Corrida</figcaption></figure><figure><img src="img/fld-padaria-pao-da-vida.jpg" alt="Estampa Padaria Pão da Vida da FLD" width="600" height="800" loading="lazy"><figcaption>Padaria Pão da Vida</figcaption></figure></div>
-      <div class="acoes"><a class="btn btn-primario" href="https://fld-loja.pages.dev/lista" target="_blank" rel="noopener">Avise quando abrir <span aria-hidden="true">↗</span></a></div>
+      <div class="vitrine"><a class="peca" href="https://fld-loja.pages.dev/produto/clama-a-mim" target="_blank" rel="noopener"><figure><img src="img/fld-clama-a-mim.jpg" alt="Estampa Clama a Mim da FLD" width="600" height="800" loading="lazy"><figcaption>Clama a Mim</figcaption></figure></a><a class="peca" href="https://fld-loja.pages.dev/produto/pesque-e-nao-pague" target="_blank" rel="noopener"><figure><img src="img/fld-pesque-e-nao-pague.jpg" alt="Estampa Pesque e Não Pague da FLD" width="600" height="800" loading="lazy"><figcaption>Pesque e Não Pague</figcaption></figure></a><a class="peca" href="https://fld-loja.pages.dev/produto/clube-de-corrida" target="_blank" rel="noopener"><figure><img src="img/fld-clube-de-corrida.jpg" alt="Estampa Clube de Corrida da FLD" width="600" height="800" loading="lazy"><figcaption>Clube de Corrida</figcaption></figure></a><a class="peca" href="https://fld-loja.pages.dev/produto/padaria-pao-da-vida" target="_blank" rel="noopener"><figure><img src="img/fld-padaria-pao-da-vida.jpg" alt="Estampa Padaria Pão da Vida da FLD" width="600" height="800" loading="lazy"><figcaption>Padaria Pão da Vida</figcaption></figure></a></div>
+      <div class="acoes"><a class="btn btn-primario" href="https://fld-loja.pages.dev/drop-01" target="_blank" rel="noopener">Ver as camisetas <span aria-hidden="true">↗</span></a></div>
     </div>
   </section>
 
