@@ -184,9 +184,16 @@ footer { padding:2.5rem 0 2rem; }
   .plataformas a:nth-child(-n+3) { border-bottom:1.5px solid var(--linha); }
 }
 @media (max-width:760px) {
-  .hero { display:block; min-height:0; padding-bottom:min(98vw,560px); }
-  .hero-eu { height:min(98vw,560px); right:auto; left:50%; transform:translateX(-42%); }
-  .hero h1 { font-size:27vw; }
+  /* celular: pôster. Foto no alto, nome por cima da camiseta, frase e botões embaixo */
+  .hero { display:flex; flex-direction:column; min-height:0; padding-top:1.2rem; }
+  .hero-eu { position:relative; inset:auto; transform:none; z-index:1; width:min(86%,440px); height:auto; margin:0 auto;
+    -webkit-mask-image:linear-gradient(#000 80%, transparent 99%); mask-image:linear-gradient(#000 80%, transparent 99%); }
+  .hero-texto { display:flex; flex-direction:column; margin-top:-21vw; padding-top:0; padding-bottom:2.2rem; }
+  .hero h1 { order:1; z-index:3; font-size:26.5vw; text-align:center; }
+  .hero .antes { order:2; align-self:center; margin:.9rem 0 0; transform:rotate(-3deg); transform-origin:center; font-size:1.75rem; }
+  .hero .estilos { order:3; text-align:center; margin-top:.5rem; font-size:clamp(.66rem,3.2vw,.8rem); letter-spacing:.08em; white-space:nowrap; }
+  .hero .acoes { order:4; display:grid; grid-template-columns:1fr; gap:.6rem; margin-top:1.4rem; }
+  .hero .acoes .btn { justify-content:center; text-align:center; width:100%; }
   .topo nav a:not(.ouvir) { display:none; }
   .grade-temp, .sobre-grade, .momentos { grid-template-columns:1fr; }
   .momento:nth-child(odd) { border-right:0; }
@@ -197,7 +204,6 @@ footer { padding:2.5rem 0 2rem; }
   .plataformas a:nth-child(even) { border-right:0; }
   .capa-grande { box-shadow:6px 6px 0 var(--laranja); }
   .album img, .vitrine img { filter:none; } /* celular não tem hover: capas e estampas já coloridas */
-  .hero .acoes, .hero-acoes { flex-wrap:wrap; }
 }
 @media (max-width:520px) {
   .discos { grid-template-columns:1fr; }
