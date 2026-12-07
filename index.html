@@ -61,6 +61,7 @@ h1,h2,h3 { margin:0; font-weight:900; line-height:.9; }
 /* hero Corinho Soul: laranja, nome em serifa gorda arredondada, a foto recortada passa NA FRENTE do nome */
 .hero { position:relative; background:var(--laranja); color:var(--azul); border-bottom:1.5px solid var(--linha); min-height:min(calc(100svh - 60px), 820px); display:flex; align-items:flex-end; overflow:hidden; }
 .hero-eu { position:absolute; z-index:2; bottom:0; right:max(-3%, calc(50% - 735px)); height:min(96%, 58vw); width:auto; max-width:none; pointer-events:none; }
+.hero-gig, .hero-tags { display:none; }
 .hero-texto { width:100%; max-width:var(--largura); margin-inline:auto; padding:clamp(2rem,6vw,5rem) var(--margem) clamp(2.2rem,5vw,4.5rem); }
 .hero-texto > * { position:relative; z-index:3; }
 .hero h1 { z-index:1; font-family:var(--serifa); font-variation-settings:"SOFT" 100, "opsz" 144; font-weight:900; font-size:clamp(5rem,15.5vw,15rem); letter-spacing:-.03em; line-height:.82; white-space:nowrap; }
@@ -184,16 +185,26 @@ footer { padding:2.5rem 0 2rem; }
   .plataformas a:nth-child(-n+3) { border-bottom:1.5px solid var(--linha); }
 }
 @media (max-width:760px) {
-  /* celular: pôster. Foto no alto, nome por cima da camiseta, frase e botões embaixo */
-  .hero { display:flex; flex-direction:column; min-height:0; padding-top:1.2rem; }
-  .hero-eu { position:relative; inset:auto; transform:none; z-index:1; width:min(86%,440px); height:auto; margin:0 auto;
-    -webkit-mask-image:linear-gradient(#000 80%, transparent 99%); mask-image:linear-gradient(#000 80%, transparent 99%); }
-  .hero-texto { display:flex; flex-direction:column; margin-top:-21vw; padding-top:0; padding-bottom:2.2rem; }
-  .hero h1 { order:1; z-index:3; font-size:26.5vw; text-align:center; }
-  .hero .antes { order:2; align-self:center; margin:.9rem 0 0; transform:rotate(-3deg); transform-origin:center; font-size:1.75rem; }
-  .hero .estilos { order:3; text-align:center; margin-top:.5rem; font-size:clamp(.66rem,3.2vw,.8rem); letter-spacing:.08em; white-space:nowrap; }
-  .hero .acoes { order:4; display:grid; grid-template-columns:1fr; gap:.6rem; margin-top:1.4rem; }
-  .hero .acoes .btn { justify-content:center; text-align:center; width:100%; }
+  /* celular: pôster (opção B aprovada 06/12). "fala/dixx" gigante atrás, foto recortada na frente, etiquetas inclinadas, botões na faixa azul */
+  .hero { display:block; position:relative; min-height:0; padding:18px 0 0; overflow:hidden; }
+  .hero-gig { display:block; position:absolute; z-index:1; top:22px; left:-2vw; right:-2vw; text-align:center; color:var(--azul);
+    font-family:var(--serifa); font-variation-settings:"SOFT" 100, "opsz" 144; font-weight:900; letter-spacing:-.03em; font-size:47vw; line-height:.74; }
+  .hero-eu { position:relative; inset:auto; transform:none; z-index:2; display:block; width:96%; height:auto; margin:12vw auto 0;
+    -webkit-mask-image:linear-gradient(#000 80%, transparent); mask-image:linear-gradient(#000 80%, transparent); }
+  .hero-tags { display:block; list-style:none; margin:0; padding:0; }
+  .hero-tags li { position:absolute; z-index:3; background:var(--azul); color:var(--papel); font-weight:900; font-variation-settings:"wdth" 70;
+    text-transform:uppercase; font-size:1rem; padding:.3rem .6rem; letter-spacing:.02em; }
+  .hero-tags li:nth-child(1) { left:14px; top:72vw; transform:rotate(-7deg); }
+  .hero-tags li:nth-child(2) { right:12px; top:92vw; transform:rotate(5deg); background:var(--papel); color:var(--azul); }
+  .hero-tags li:nth-child(3) { left:18px; top:101vw; transform:rotate(-3deg); }
+  .hero-texto { position:relative; z-index:3; background:var(--azul); padding:18px var(--margem); }
+  .hero h1 { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .hero .estilos { display:none; }
+  .hero .antes { position:absolute; bottom:100%; left:0; right:var(--margem); margin:0 0 .45rem; text-align:right; color:var(--azul); font-size:1.85rem; transform:rotate(-3deg); transform-origin:center; }
+  .hero .acoes { display:grid; grid-template-columns:1.25fr 1fr; gap:10px; margin:0; }
+  .hero .acoes .btn { justify-content:center; text-align:center; width:100%; padding-inline:.4rem; white-space:nowrap; font-size:clamp(.66rem,3.1vw,.8rem); letter-spacing:.05em; }
+  .hero .btn-primario { background:var(--laranja); border-color:var(--laranja); color:var(--azul); }
+  .hero .btn-secundario { background:transparent; border-color:rgb(242 241 238 / .5); color:var(--papel); }
   .topo nav a:not(.ouvir) { display:none; }
   .grade-temp, .sobre-grade, .momentos { grid-template-columns:1fr; }
   .momento:nth-child(odd) { border-right:0; }
@@ -225,6 +236,8 @@ footer { padding:2.5rem 0 2rem; }
 <main>
   <section class="hero" aria-labelledby="t-hero">
     <img class="hero-eu" src="img/digo-recorte.webp" alt="Rodrigo Araujo, o Digo, de óculos transparentes e camiseta branca, olhando para cima" width="1050" height="1200" fetchpriority="high">
+    <div class="hero-gig" aria-hidden="true">fala<br>dixx</div>
+    <ul class="hero-tags" aria-hidden="true"><li>trap cristão</li><li>funk gospel</li><li>harpa cristã</li></ul>
     <div class="hero-texto">
       <p class="mao antes">música de crente feliz</p>
       <h1 id="t-hero">faladixx</h1>
